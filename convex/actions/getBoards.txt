@@ -1,0 +1,25 @@
+"use server";
+
+import { action } from "@/convex/_generated/server";
+import { currentUser } from "@clerk/nextjs/server";
+import { ConvexReactClient } from "convex/react";
+
+const convex = new ConvexReactClient(process.env.NEXT_PUBLIC_CONVEX_URL!);
+
+export const getBoardsServer = action({
+  handler: async () => {
+    const user = await currentUser();
+    if (!user) throw new Error("Not authenticated");
+
+    // Panggil query Convex via server
+    const boards = await convex.query("boards.get");
+    if (!boards) return [];
+
+    // Filter hanya board milik user atau kolaborasi
+    return boards.filter(
+      (b: any) =>
+        b.userId === user.id ||
+        (Array.isArray(b.collaborators) && b.collaborators.includes(user.id))
+    );
+  },
+});

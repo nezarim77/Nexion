@@ -36,7 +36,7 @@ export const Menu = ({
         toast.promise(promise, {
             loading: "Memindahkan ke sampah",
             success: "Sukses memindahkan ke sampah!",
-            error: "Gagal mengarsipkan catatan."
+            error: "Gagal mengarsipkan Board."
         });
         
     router.push("/documents");

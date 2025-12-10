@@ -1,0 +1,35 @@
+"use client";
+
+import { ReactNode, useMemo } from "react";
+import { ConvexProviderWithClerk } from "convex/react-clerk";
+import { ConvexReactClient } from "convex/react";
+import { useAuth } from "@clerk/nextjs";
+
+export function ConvexClientProvider({ children }: { children: ReactNode }) {
+  const convex = useMemo(
+    () => new ConvexReactClient(process.env.NEXT_PUBLIC_CONVEX_URL!),
+    []
+  );
+
+  // Ambil token Clerk untuk Convex
+  const useAuthWithClerk = () => {
+    const { getToken, isLoaded, isSignedIn } = useAuth();
+
+    return {
+      isLoaded,
+      isSignedIn,
+      getToken: async () => {
+        if (!isLoaded || !isSignedIn) return null;
+        return await getToken({ template: "convex" }); // template bisa default atau buat di Clerk
+      },
+      orgId: undefined,
+      orgRole: undefined,
+    };
+  };
+
+  return (
+    <ConvexProviderWithClerk client={convex} useAuth={useAuthWithClerk}>
+      {children}
+    </ConvexProviderWithClerk>
+  );
+}

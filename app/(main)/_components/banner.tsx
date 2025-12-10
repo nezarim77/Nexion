@@ -25,9 +25,9 @@ export const Banner = ({
         const promise = remove({ id: documentId })
         
         toast.promise(promise, {
-            loading: "Menghapus catatan...",
-            success: "Catatan dihapus!",
-            error: "Gagal menghapus catatan."
+            loading: "Menghapus Board...",
+            success: "Board dihapus!",
+            error: "Gagal menghapus Board."
         });
 
         router.push("/documents");
@@ -37,16 +37,16 @@ export const Banner = ({
         const promise = restore({ id: documentId });
 
         toast.promise(promise, {
-            loading: "Memulihkan catatan...",
-            success: "Catatan dipulihkan!",
-            error: "Gagal memulihkan catatan."
+            loading: "Memulihkan Board...",
+            success: "Board dipulihkan!",
+            error: "Gagal memulihkan Board."
         });
     };
 
     return (
         <div className="w-full bg-rose-500 text-center text-sm p-2 text-white flex items-center gap-x-2 justify-center">
             <p>
-                Catatan ini ada di tempat sampah.
+                Board ini ada di tempat sampah.
             </p>
             <Button
             size="sm"
@@ -54,7 +54,7 @@ export const Banner = ({
             variant="outline"
             className="border-white bg-transparent hover:bg-primary/5 text-white hover:text-white p-1 px-2 h-auto font-normal"
             >
-                Pulihkan catatan
+                Pulihkan Board
             </Button>
             <ConfirmModal onConfirm={onRemove}>
             <Button

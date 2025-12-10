@@ -1,62 +1,29 @@
-import { Toaster } from "sonner";
 import type { Metadata } from "next";
-import localFont from "next/font/local";
-import "./globals.css";
-import { ThemeProvider } from "@/components/providers/theme-provider";
-import { ConvexClientProvider } from "@/components/providers/convex-provider";
-import { ModalProvider } from "@/components/providers/modal-provider";
-import { EdgeStoreProvider } from "@/lib/edgestore";
+import Providers from "@/app/providers/ConvexClientProvider";
+import { BoardCacheProvider } from "@/app/providers/BoardCacheProvider";
 
-const geistSans = localFont({
-  src: "./fonts/GeistVF.woff",
-  variable: "--font-geist-sans",
-  weight: "100 900",
-});
-const geistMono = localFont({
-  src: "./fonts/GeistMonoVF.woff",
-  variable: "--font-geist-mono",
-  weight: "100 900",
-});
+import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Nexion",
-  description: "Papan Kanban interaktif yang memudahkan untuk berkolaborasi dan mengelola proyek!",
+  description: "Kanban board with Next + Convex + Clerk",
   icons: {
-    icon: [
-      {
-        url: "/N.svg",
-        href: "/N.svg",
-      }
-    ]
-  }
+    icon: "/N-dark.svg",
+    shortcut: "/N-dark.svg",
+    apple: "/N-dark.svg",
+  },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  return (
-    <html lang="en" suppressHydrationWarning>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        <ConvexClientProvider>
-          <EdgeStoreProvider>
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-          storageKey="Nexion-theme-2"
-          >
 
-            <Toaster position="bottom-center"/>
-            <ModalProvider/>
-        {children}
-        </ThemeProvider>
-        </EdgeStoreProvider>
-        </ConvexClientProvider>
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body>
+        <Providers>
+          <BoardCacheProvider>
+            {children}
+          </BoardCacheProvider>
+        </Providers>
       </body>
     </html>
   );

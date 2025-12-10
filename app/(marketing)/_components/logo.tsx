@@ -15,14 +15,14 @@ export const Logo = () => {
         height="40"
         width="40"
         alt="Logo"
-        className="dark:hidden" // Menyembunyikan logo terang saat tema gelap
+        className="dark:hidden" 
       />
       <Image
         src="/N-dark.svg"
         height="40"
         width="40"
         alt="Logo"
-        className="hidden dark:block" // Menampilkan logo gelap hanya saat tema gelap
+        className="hidden dark:block" 
       />
       <p className={cn("font-semibold")}>Nexion</p>
     </div>

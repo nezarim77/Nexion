@@ -59,7 +59,7 @@ export const Item = ({
         toast.promise(promise, {
             loading: "Memindahkan ke sampah...",
             success: "Sukses memindahkan ke sampah!",
-            error: "Gagal mengarsipkan catatan."
+            error: "Gagal mengarsipkan Board."
         });
     }
 
@@ -81,9 +81,9 @@ export const Item = ({
         });
     
         toast.promise(promise, {
-            loading: "Membuat catatan baru...",
-            success: "Catatan baru telah dibuat!",
-            error: "Gagal membuat catatan."
+            loading: "Membuat Board baru...",
+            success: "Board baru telah dibuat!",
+            error: "Gagal membuat Board."
         });
     };
     

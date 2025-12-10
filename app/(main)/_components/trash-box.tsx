@@ -36,9 +36,9 @@ export const TrashBox = () => {
         const promise = restore({ id: documentId });
 
         toast.promise(promise, {
-            loading: "Memulihkan catatan...",
-            success: "Catatan dipulihkan!",
-            error: "Gagal memulihkan catatan."
+            loading: "Memulihkan Board...",
+            success: "Board dipulihkan!",
+            error: "Gagal memulihkan Board."
         });
     };
 
@@ -48,9 +48,9 @@ export const TrashBox = () => {
         const promise = remove({ id: documentId });
 
         toast.promise(promise, {
-            loading: "Menghapus catatan...",
-            success: "Catatan dihapus!",
-            error: "Gagal menghapus catatan."
+            loading: "Menghapus Board...",
+            success: "Board dihapus!",
+            error: "Gagal menghapus Board."
         });
 
         if (params.documentId === documentId) {
@@ -74,7 +74,7 @@ export const TrashBox = () => {
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     className="h-7 px-2 focus-visible::ring-transparent bg-secondary"
-                    placeholder="Cari judul catatan..."
+                    placeholder="Cari judul Board..."
                 />
             </div>
             <div className="mt-2">

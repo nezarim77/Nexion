@@ -35,9 +35,9 @@ export const Publish = ({
         .finally(() => setIsSUbmitting(false));
 
         toast.promise(promise, {
-            loading: "Mempublikasikan catatan...",
-            success: "Catatan berhasil dipublikasikan!",
-            error: "Gagal mempublikasikan catatan."
+            loading: "Mempublikasikan Board...",
+            success: "Board berhasil dipublikasikan!",
+            error: "Gagal mempublikasikan Board."
         })
     }
 
@@ -52,8 +52,8 @@ export const Publish = ({
 
         toast.promise(promise, {
             loading: "Sedang membatalkan publikasi...",
-            success: "Catatan berhasil dibatalkan publikasinya!",
-            error: "Gagal membatalkan publikasi catatan."
+            success: "Board berhasil dibatalkan publikasinya!",
+            error: "Gagal membatalkan publikasi Board."
         })
     }
 
@@ -89,7 +89,7 @@ export const Publish = ({
                         <div className="flex items-center gap-x-2">
                             <Globe className="text-sky-500 animate-pulse h-4 w-4"/>
                             <p className="text-xs font-medium text-sky-500">
-                            Catatan ini tersedia di web
+                            Board ini tersedia di web
                             </p>
                         </div>
                         <div className="flex items-center">
@@ -123,7 +123,7 @@ export const Publish = ({
                     <div className="flex flex-col items-center justify-center">
                         <Globe className="h-8 w-8 text-muted-foreground mb-2"/>
                         <p className="text=sm font-mediummb-2">
-                            Publikasikan catatan ini
+                            Publikasikan Board ini
                         </p>
                         <span className="text-xs text-muted-foreground mb-4">
                         Bagikan karya Anda dengan orang lain. 

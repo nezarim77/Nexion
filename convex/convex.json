@@ -1,0 +1,5 @@
+{
+  "functions": "convex/functions",
+  "schema": "convex/schema.ts",
+  "authConfig": "convex/auth.config.ts"
+}
