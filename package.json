@@ -8,6 +8,9 @@
     "start": "next start",
     "lint": "next lint"
   },
+  "overrides": {
+  "prosemirror-view": "1.33.6"
+},
   "dependencies": {
     "@blocknote/core": "^0.17.1",
     "@blocknote/mantine": "^0.17.1",
