@@ -327,7 +327,7 @@ export default function BoardsPage() {
       className="flex items-center gap-2 bg-blue-600 text-white"
     >
       <Plus className="w-4 h-4" />
-      Aksi
+      Buat Board
     </Button>
   </div>
 
@@ -384,7 +384,7 @@ export default function BoardsPage() {
           }}
         >
           <PlusCircle className="w-4 h-4" />
-          Buat Board
+          Board Baru
         </Button>
       </motion.div>
     )}
