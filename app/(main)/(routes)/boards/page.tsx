@@ -90,6 +90,7 @@ export default function BoardsPage() {
   /* -------------------------
      STATE MODAL
   ------------------------- */
+  const [showMobileActions, setShowMobileActions] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [editingBoard, setEditingBoard] = useState<any>(null);
@@ -315,44 +316,119 @@ export default function BoardsPage() {
           <Layout className="h-6 w-6 text-blue-600" /> Semua Board
         </h1>
 
-        <div className="flex gap-2 flex-wrap">
-          <Button
-            onClick={() => setOpenTemplatesModal(true)}
-            className="flex items-center gap-2 border border-gray-300 text-sm sm:text-base px-2 py-1 sm:px-3 sm:py-2"
-          >
-            <LayoutTemplate className="w-4 h-4" /> Template
-          </Button>
-          <Button
-            onClick={async () => {
-              try {
-                const res = await createBoardServer({
-                  title: "Board Baru",
-                  description: "",
-                  color: "",
-                  imageUrl: "",
-                  userId: userId,
-                });
-                const id = String(res || "");
-                if (id) {
-                  router.push(`/boards/${id}`);
-                } else {
-                  toast.error("Gagal mendapatkan ID board");
-                }
-              } catch (err: any) {
-                toast.error(err?.message || "Gagal membuat board");
-              }
-            }}
-            className="flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white text-sm sm:text-base px-2 py-1 sm:px-3 sm:py-2"
-          >
-            <Plus className="w-4 h-4" /> Board Cepat
-          </Button>
-          <Button
-            onClick={() => setIsModalOpen(true)}
-            className="bg-blue-600 hover:bg-blue-700 text-white flex items-center gap-2 text-sm sm:text-base px-2 py-1 sm:px-3 sm:py-2"
-          >
-            <PlusCircle className="h-4 w-4" /> Buat Board
-          </Button>
-        </div>
+        {/* ACTION BUTTONS */}
+<div className="relative">
+
+  {/* MOBILE: TOGGLE BUTTON */}
+  <div className="sm:hidden">
+    <Button
+      size="sm"
+      onClick={() => setShowMobileActions((v) => !v)}
+      className="flex items-center gap-2 bg-blue-600 text-white"
+    >
+      <Plus className="w-4 h-4" />
+      Aksi
+    </Button>
+  </div>
+
+  {/* MOBILE DROPDOWN */}
+  <AnimatePresence>
+    {showMobileActions && (
+      <motion.div
+        initial={{ opacity: 0, y: -8 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: -8 }}
+        className="absolute right-0 mt-2 w-44 bg-white border rounded-xl shadow-lg p-2 z-50 sm:hidden"
+      >
+        <Button
+          variant="ghost"
+          className="w-full justify-start gap-2"
+          onClick={() => {
+            setOpenTemplatesModal(true);
+            setShowMobileActions(false);
+          }}
+        >
+          <LayoutTemplate className="w-4 h-4" />
+          Template
+        </Button>
+
+        <Button
+          variant="ghost"
+          className="w-full justify-start gap-2"
+          onClick={async () => {
+            setShowMobileActions(false);
+            try {
+              const res = await createBoardServer({
+                title: "Board Baru",
+                description: "",
+                color: "",
+                imageUrl: "",
+                userId: userId,
+              });
+              if (res) router.push(`/boards/${res}`);
+            } catch {
+              toast.error("Gagal membuat board");
+            }
+          }}
+        >
+          <Plus className="w-4 h-4" />
+          Board Cepat
+        </Button>
+
+        <Button
+          variant="ghost"
+          className="w-full justify-start gap-2"
+          onClick={() => {
+            setIsModalOpen(true);
+            setShowMobileActions(false);
+          }}
+        >
+          <PlusCircle className="w-4 h-4" />
+          Buat Board
+        </Button>
+      </motion.div>
+    )}
+  </AnimatePresence>
+
+  {/* DESKTOP: NORMAL BUTTONS */}
+  <div className="hidden sm:flex gap-2 flex-wrap">
+    <Button
+      onClick={() => setOpenTemplatesModal(true)}
+      className="flex items-center gap-2 border border-gray-300"
+    >
+      <LayoutTemplate className="w-4 h-4" /> Template
+    </Button>
+
+    <Button
+      onClick={async () => {
+        try {
+          const res = await createBoardServer({
+            title: "Board Baru",
+            description: "",
+            color: "",
+            imageUrl: "",
+            userId: userId,
+          });
+          if (res) router.push(`/boards/${res}`);
+        } catch {
+          toast.error("Gagal membuat board");
+        }
+      }}
+      className="flex items-center gap-2 bg-green-600 text-white"
+    >
+      <Plus className="w-4 h-4" /> Board Cepat
+    </Button>
+
+    <Button
+      onClick={() => setIsModalOpen(true)}
+      className="bg-blue-600 text-white flex items-center gap-2"
+    >
+      <PlusCircle className="h-4 w-4" /> Buat Board
+    </Button>
+  </div>
+
+</div>
+
       </div>
 
       {/* SEARCH & FILTER */}

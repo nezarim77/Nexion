@@ -22,9 +22,10 @@ const MainClientLayout = ({ children }: { children: React.ReactNode }) => {
         className={`
           fixed top-0 left-0 h-full z-50 transition-transform duration-300
           ${isSidebarOpen ? "translate-x-0" : "-translate-x-full"}
+          md:relative md:translate-x-0 md:static md:block md:w-64 md:flex-shrink-0
         `}
       >
-        <Navigation />
+        <Navigation onClose={closeSidebar} />
       </div>
 
       {/* Overlay */}

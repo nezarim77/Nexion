@@ -8,11 +8,14 @@ import { api } from "@/convex/_generated/api";
 import { useAuthUser } from "@/hooks/useAuthUser";
 import { useBoardCache } from "@/app/providers/BoardCacheProvider";
 
-import { ChevronDown, ChevronRight, LayoutDashboard, Trash2 } from "lucide-react";
+import { ChevronDown, ChevronRight, LayoutDashboard, Trash2, X } from "lucide-react";
 import { UserButton } from "@clerk/nextjs";
 
-export default function Navigation() {
+export default function Navigation({ onClose }: { onClose?: () => void }) {
   const pathname = usePathname();
+
+  // Responsive nav: use md:h-auto so on mobile it occupies full screen height, but on desktop it flows with layout
+
   const { ready, isSignedIn, userId } = useAuthUser();
   const { getMergedBoards, optimisticBoards } = useBoardCache();
   const [openPinned, setOpenPinned] = useState(true);
@@ -42,11 +45,21 @@ export default function Navigation() {
   }
 
   return (
-    <nav className="w-64 bg-white border-r h-screen flex flex-col">
+    <nav className="w-64 bg-white border-r h-screen md:h-auto flex flex-col">
       {/* Header */}
       <div className="p-4 border-b flex items-center justify-between">
         <h1 className="font-bold text-xl">My Boards</h1>
-        <UserButton />
+        <div className="flex items-center gap-2">
+          <UserButton />
+          {/* Close button for mobile */}
+          <button
+            onClick={() => onClose?.()}
+            className="p-2 rounded-md hover:bg-gray-100 md:hidden"
+            aria-label="Close sidebar"
+          >
+            <X size={16} />
+          </button>
+        </div>
       </div>
 
       {/* Pinned Boards */}

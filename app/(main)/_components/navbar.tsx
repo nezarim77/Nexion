@@ -38,9 +38,10 @@ export const Navbar = ({ onToggleSidebar }: NavbarProps) => {
       {/* Hamburger Menu */}
       <button
         onClick={onToggleSidebar}
-        className="p-2 rounded-md hover:bg-gray-200 dark:hover:bg-gray-700"
+        className="p-2 rounded-md hover:bg-gray-200 dark:hover:bg-gray-700 md:hidden"
+        aria-label="Open sidebar"
       >
-        ☰
+        <span className="sr-only">Open sidebar</span>☰
       </button>
 
       {/* Logo and App Name */}
