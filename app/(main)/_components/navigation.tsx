@@ -68,14 +68,14 @@ export default function Navigation({ onClose }: { onClose?: () => void }) {
         className="px-4 py-2 text-sm font-medium flex items-center justify-between cursor-pointer"
         onClick={() => setOpenPinned(!openPinned)}
       >
-        <span>Pinned</span>
+        <span> Pinned Board</span>
         {openPinned ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
       </div>
 
       {openPinned && (
         <div className="space-y-1 px-4 mb-4">
           {pinnedBoards.length === 0 ? (
-            <p className="text-xs text-muted-foreground pl-2">Tidak ada pinned.</p>
+            <p className="text-xs text-muted-foreground pl-2">Tidak ada board yang disematkan.</p>
           ) : (
             pinnedBoards.map((board) => (
               <Link
