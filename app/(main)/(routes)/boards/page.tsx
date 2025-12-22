@@ -265,7 +265,7 @@ export default function BoardsPage() {
 
     return (
       <motion.div
-        className="flex flex-col items-center justify-center text-center mt-20 w-full px-4"
+        className="flex flex-col items-center justify-center text-center mt-12 sm:mt-20 w-full px-4"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.5 }}
@@ -273,7 +273,7 @@ export default function BoardsPage() {
         <motion.img
           src="/klee.png"
           alt="welcome"
-          className="w-60 h-60 object-contain mb-6"
+          className="w-48 h-48 sm:w-60 sm:h-60 object-contain mb-6"
           animate={{
             y: [0, -10, 0],
             rotate: [0, 2, 0, -2, 0],
@@ -284,7 +284,7 @@ export default function BoardsPage() {
             ease: "easeInOut",
           }}
         />
-        <h2 className="text-2xl font-semibold text-gray-800 dark:text-gray-100 mb-2">
+        <h2 className="text-xl sm:text-2xl font-semibold text-gray-800 dark:text-gray-100 mb-2">
           Belum ada board yang dibuat
         </h2>
         <p className="text-gray-600 dark:text-gray-300 max-w-sm mb-6">
@@ -293,7 +293,7 @@ export default function BoardsPage() {
         </p>
         <Button
           onClick={() => setIsModalOpen(true)}
-          className="bg-blue-600 hover:bg-blue-700 text-white flex items-center gap-2"
+          className="bg-blue-600 hover:bg-blue-700 text-white flex items-center gap-2 text-sm sm:text-base px-2 py-1 sm:px-3 sm:py-2"
         >
           <PlusCircle className="h-4 w-4" /> Buat Board
         </Button>
@@ -308,17 +308,17 @@ export default function BoardsPage() {
   if (!isSignedIn) return <div className="p-6">Silakan login untuk melihat boards</div>;
 
   return (
-    <div className="boards-container flex-1 flex flex-col h-full overflow-y-auto p-6 relative">
+    <div className="boards-container flex-1 flex flex-col h-full overflow-y-auto p-4 sm:p-6 relative">
       {/* HEADER */}
       <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-semibold text-gray-800 flex items-center gap-2">
+        <h1 className="text-xl sm:text-2xl font-semibold text-gray-800 flex items-center gap-2">
           <Layout className="h-6 w-6 text-blue-600" /> Semua Board
         </h1>
 
-        <div className="flex gap-2">
+        <div className="flex gap-2 flex-wrap">
           <Button
             onClick={() => setOpenTemplatesModal(true)}
-            className="flex items-center gap-2 border border-gray-300"
+            className="flex items-center gap-2 border border-gray-300 text-sm sm:text-base px-2 py-1 sm:px-3 sm:py-2"
           >
             <LayoutTemplate className="w-4 h-4" /> Template
           </Button>
@@ -342,13 +342,13 @@ export default function BoardsPage() {
                 toast.error(err?.message || "Gagal membuat board");
               }
             }}
-            className="flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white"
+            className="flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white text-sm sm:text-base px-2 py-1 sm:px-3 sm:py-2"
           >
             <Plus className="w-4 h-4" /> Board Cepat
           </Button>
           <Button
             onClick={() => setIsModalOpen(true)}
-            className="bg-blue-600 hover:bg-blue-700 text-white flex items-center gap-2"
+            className="bg-blue-600 hover:bg-blue-700 text-white flex items-center gap-2 text-sm sm:text-base px-2 py-1 sm:px-3 sm:py-2"
           >
             <PlusCircle className="h-4 w-4" /> Buat Board
           </Button>
@@ -379,7 +379,7 @@ export default function BoardsPage() {
                 whileHover={{ scale: 1.02 }}
                 onClick={() => router.push(`/boards/${b._id}`)}
                 className={clsx(
-                  "relative border rounded-xl p-4 shadow-sm hover:shadow-md cursor-pointer transition",
+                  "relative border rounded-xl p-3 sm:p-4 shadow-sm hover:shadow-md cursor-pointer transition",
                   isOwner ? "bg-white" : "bg-gray-50 border-dashed"
                 )}
               >
@@ -403,11 +403,11 @@ export default function BoardsPage() {
                 <img
                   src={b.imageUrl}
                   alt={b.title}
-                  className="w-full h-32 object-cover rounded-lg mb-3"
+                  className="w-full h-28 sm:h-32 object-cover rounded-lg mb-3"
                 />
               ) : (
                 <div
-                  className="w-full h-32 rounded-lg mb-3"
+                  className="w-full h-28 sm:h-32 rounded-lg mb-3"
                   style={{ backgroundColor: b.color || "#E5E7EB" }}
                 />
               )}
@@ -422,7 +422,7 @@ export default function BoardsPage() {
                 <p className="text-sm text-gray-600 line-clamp-2">{b.description}</p>
               )}
 
-              <div className="flex justify-between mt-2">
+              <div className="flex flex-col sm:flex-row sm:justify-between mt-2 gap-2">
                 {isOwner ? (
                   <>
                     <Button
@@ -432,13 +432,14 @@ export default function BoardsPage() {
                         e.stopPropagation();
                         handleEditClick(b);
                       }}
+                      className="w-full sm:w-auto text-sm"
                     >
                       <Edit className="w-4 h-4" /> Edit
                     </Button>
                     <Button
                       size="sm"
                       variant="ghost"
-                      className="text-red-600"
+                      className="text-red-600 w-full sm:w-auto text-sm"
                       onClick={(e) => {
                         e.stopPropagation();
                         handleDelete(b);
@@ -538,7 +539,7 @@ function BoardModal(props: any) {
 
   return (
     <motion.div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
-      <motion.div className="bg-white rounded-xl shadow-xl p-6 w-96">
+      <motion.div className="bg-white rounded-xl shadow-xl p-4 sm:p-6 w-full max-w-md mx-4">
         <div className="flex justify-between mb-4">
           <h3 className="text-lg font-semibold">{title}</h3>
           <button onClick={onClose}>

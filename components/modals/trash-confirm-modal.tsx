@@ -41,7 +41,7 @@ export function TrashConfirmModal({
             transition={{ type: "spring", duration: 0.3 }}
           >
             {/* Content */}
-            <div className="p-6">
+            <div className="p-4 sm:p-6">
               <div className="flex items-center justify-center w-12 h-12 mx-auto bg-orange-100 rounded-full mb-4">
                 <AlertCircle className="w-6 h-6 text-orange-600" />
               </div>
@@ -61,11 +61,12 @@ export function TrashConfirmModal({
               </div>
 
               {/* Buttons */}
-              <div className="flex gap-3 justify-end">
+              <div className="flex flex-col sm:flex-row gap-3 justify-end">
                 <Button
                   variant="outline"
                   onClick={() => onOpenChange(false)}
                   disabled={isLoading}
+                  className="w-full sm:w-auto"
                 >
                   Batal
                 </Button>
@@ -73,7 +74,7 @@ export function TrashConfirmModal({
                   variant="destructive"
                   onClick={handleConfirm}
                   disabled={isLoading}
-                  className="flex items-center gap-2"
+                  className="flex items-center gap-2 w-full sm:w-auto"
                 >
                   <Trash2 className="w-4 h-4" />
                   {isLoading ? "Memindahkan..." : "Pindahkan ke Sampah"}
