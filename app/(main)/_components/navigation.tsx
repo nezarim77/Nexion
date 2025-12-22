@@ -45,7 +45,8 @@ export default function Navigation({ onClose }: { onClose?: () => void }) {
   }
 
   return (
-    <nav className="w-64 bg-white border-r h-[100dvh] md:h-auto flex flex-col">
+    <nav className="w-64 h-full bg-white flex flex-col">
+
 
       {/* Header */}
       <div className="p-4 border-b flex items-center justify-between">

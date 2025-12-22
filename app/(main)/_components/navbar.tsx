@@ -34,11 +34,25 @@ export const Navbar = ({ onToggleSidebar }: NavbarProps) => {
   }, []);
 
   return (
-    <nav className="flex items-center gap-3 bg-background dark:bg-[#1F1F1F] px-4 py-2 border-b border-gray-200 dark:border-gray-700">
+    <nav
+  className="
+    fixed top-0 left-0
+    w-screen
+    h-12 md:h-14
+    z-40
+    flex items-center gap-3
+    bg-background dark:bg-[#1F1F1F]
+    px-4
+    border-b border-gray-200 dark:border-gray-700
+    overflow-x-hidden
+  "
+>
+
+
       {/* Hamburger Menu */}
       <button
         onClick={onToggleSidebar}
-        className="p-2 rounded-md hover:bg-gray-200 dark:hover:bg-gray-700 md:hidden"
+        className="p-2 rounded-md hover:bg-gray-200 dark:hover:bg-gray-700"
         aria-label="Open sidebar"
       >
         <span className="sr-only">Open sidebar</span>☰

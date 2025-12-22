@@ -17,21 +17,29 @@ const MainClientLayout = ({ children }: { children: React.ReactNode }) => {
 
   return (
     <div className="h-full flex dark:bg-[#1F1F1F] relative">
-      {/* Sidebar */}
-      <div
-        className={`
-          fixed top-0 left-0 h-full z-50 transition-transform duration-300
-          ${isSidebarOpen ? "translate-x-0" : "-translate-x-full"}
-          md:relative md:translate-x-0 md:static md:block md:w-64 md:flex-shrink-0
-        `}
-      >
-        <Navigation onClose={closeSidebar} />
-      </div>
+{/* Sidebar */}
+<div
+  className={`
+    fixed inset-y-0 left-0
+    w-64
+    bg-white
+    border-r
+    z-50
+    transform transition-transform duration-300 ease-out
+    ${isSidebarOpen ? "translate-x-0" : "-translate-x-full"}
+  `}
+>
+  <Navigation onClose={closeSidebar} />
+</div>
 
       {/* Overlay */}
       {isSidebarOpen && (
-        <div className="fixed inset-0 bg-black/40 z-40" onClick={closeSidebar} />
-      )}
+  <div
+    className="fixed inset-0 bg-black/40 z-40"
+    onClick={closeSidebar}
+  />
+)}
+
 
       {/* Konten utama */}
       <div className="flex-1 flex flex-col h-full">
@@ -41,10 +49,17 @@ const MainClientLayout = ({ children }: { children: React.ReactNode }) => {
         </div>
 
         {/* Scrollable content */}
-        <div className="flex-1 overflow-y-auto">
-          <SearchCommand />
-          <main>{children}</main>
-        </div>
+<div
+  className="
+    flex-1
+    overflow-y-auto
+    pt-12 md:pt-14
+  "
+>
+  <SearchCommand />
+  <main>{children}</main>
+</div>
+
       </div>
     </div>
   );

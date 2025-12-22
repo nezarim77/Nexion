@@ -192,48 +192,80 @@ export default function BoardPageClient() {
 
   return (
     <div className="min-h-screen bg-gray-50 overflow-x-hidden">
-      {/* Header Board */}
-      <div className="p-6 flex items-center justify-between mt-4 sticky top-0 left-0 right-0 z-30 bg-gray-50">
-        <div className="flex items-center gap-3">
-          <button onClick={() => router.push("/boards")} className="p-1 rounded hover:bg-gray-100">
-            <ArrowLeft className="w-5 h-5" />
-          </button>
-          <h1 className="text-2xl font-bold">{boardTitle}</h1>
-        </div>
+      {/* Secondary Navbar (dibawah main navbar) */}
+      <header
+  className="
+    fixed
+    top-12 md:top-14
+    left-0 right-0
+    z-30
+    bg-gray-50
+    border-b
+    h-12 md:h-14
+    w-screen
+  "
+>
 
-        <div className="flex items-center gap-2">
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => setOpenBoardDetail(true)}
-            className="gap-2"
-          >
-            <Info className="w-4 h-4" /> Detail
-          </Button>
 
-          {board?.userId === userId && (
-            <>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => setOpenBoardEdit(true)}
-                className="gap-2"
-              >
-                <Settings className="w-4 h-4" /> Edit
-              </Button>
-              <CollaborationModal 
-                boardId={boardId} 
-                boardTitle={boardTitle}
-                isOwner={true}
-              />
-              <Button variant="destructive" size="sm" onClick={handleDeleteBoard}>Hapus Board</Button>
-            </>
-          )}
-          {board?.userId !== userId && (
-            <div className="text-sm text-gray-600 italic">Anda adalah kolaborator</div>
-          )}
+        <div className="w-full px-4 py-2 flex items-center justify-between gap-3 flex-wrap">
+          <div className="flex items-center gap-3">
+            <button
+              onClick={() => router.push("/boards")}
+              className="p-2 rounded-md hover:bg-gray-100"
+              aria-label="Kembali ke boards"
+            >
+              <ArrowLeft className="w-5 h-5" />
+            </button>
+            <h1 className="text-lg sm:text-2xl font-bold truncate max-w-[60vw]">{boardTitle}</h1>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => setOpenBoardDetail(true)}
+              className="gap-2"
+            >
+              <Info className="w-4 h-4" /> <span className="hidden sm:inline">Detail</span>
+            </Button>
+
+            {board?.userId === userId && (
+              <>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setOpenBoardEdit(true)}
+                  className="gap-2"
+                >
+                  <Settings className="w-4 h-4" /> <span className="hidden sm:inline">Edit</span>
+                </Button>
+
+                {/* Collaboration modal component already renders control */}
+                <div>
+                  <CollaborationModal
+                    boardId={boardId}
+                    boardTitle={boardTitle}
+                    isOwner={true}
+                  />
+                </div>
+
+                <Button
+                  variant="destructive"
+                  size="sm"
+                  onClick={handleDeleteBoard}
+                >
+                  <span className="hidden sm:inline">Hapus Board</span>
+                  <span className="sm:hidden">Hapus</span>
+                </Button>
+              </>
+            )}
+
+            {board?.userId !== userId && (
+              <div className="text-sm text-gray-600 italic hidden sm:block">Anda adalah kolaborator</div>
+            )}
+          </div>
         </div>
-      </div>
+      </header>
 
       {/* Modals */}
       <CreateColumnModal
@@ -289,15 +321,16 @@ export default function BoardPageClient() {
       />
 
       {/* Board area with DnD */}
-      <DragDropContext onDragEnd={onDragEnd}>
-        <Droppable droppableId="board-columns" direction="horizontal" type="COLUMN">
-          {(provided) => (
-            <div
-              ref={provided.innerRef}
-              {...provided.droppableProps}
-              className="flex gap-6 overflow-x-auto pb-6 p-6 w-full max-w-full"
-              style={{ WebkitOverflowScrolling: "touch" as any }}
-            >
+      <div className="pt-24 md:pt-28">
+        <DragDropContext onDragEnd={onDragEnd}>
+          <Droppable droppableId="board-columns" direction="horizontal" type="COLUMN">
+            {(provided) => (
+              <div
+                ref={provided.innerRef}
+                {...provided.droppableProps}
+                className="flex gap-6 overflow-x-auto pb-6 p-6 w-full max-w-full"
+                style={{ WebkitOverflowScrolling: "touch" as any }}
+              >
               {(localColumns ?? []).map((col: any, colIndex: number) => (
                 <Draggable key={String(col._id)} draggableId={String(col._id)} index={colIndex}>
                   {(prov) => (
@@ -334,6 +367,7 @@ export default function BoardPageClient() {
           )}
         </Droppable>
       </DragDropContext>
+      </div>
     </div>
   );
 }

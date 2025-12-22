@@ -105,10 +105,11 @@ export const CollaborationModal = ({
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="outline" size="sm">
-          <Users className="w-4 h-4 mr-2" />
-          Kolaborasi
-        </Button>
+        <Button variant="outline" size="sm" className="gap-2">
+  <Users className="w-4 h-4" />
+  <span className="hidden sm:inline">Kolaborasi</span>
+</Button>
+
       </DialogTrigger>
 
       <DialogContent className="max-w-md">

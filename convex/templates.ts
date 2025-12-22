@@ -123,7 +123,7 @@ export const initSystemTemplates = mutation({
       },
       {
         name: "Sprint Planning",
-        description: "Template untuk sprint planning agile",
+        description: "Template untuk sprint planning",
         icon: "⚡",
         columns: [
           { title: "Backlog", color: "#e0e7ff" },
