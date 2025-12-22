@@ -53,14 +53,6 @@ export default function Navigation({ onClose }: { onClose?: () => void }) {
         <h1 className="font-bold text-xl">My Boards</h1>
         <div className="flex items-center gap-2">
           <UserButton />
-          {/* Close button for mobile */}
-          <button
-            onClick={() => onClose?.()}
-            className="p-2 rounded-md hover:bg-gray-100 md:hidden"
-            aria-label="Close sidebar"
-          >
-            <X size={16} />
-          </button>
         </div>
       </div>
 
